@@ -5,21 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>AkvaLife — экосистема здоровья для дома</title>
   <meta name="description" content="Премиальная стартовая страница AkvaLife: ионизаторы воды, генераторы водородной воды, увлажнители, пищевые добавки и аппараты нейростимуляторы." />
-  <!-- Premium fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="css/variables.css" />
-  <link rel="stylesheet" href="css/base.css" />
-  <link rel="stylesheet" href="css/components.css" />
-  <link rel="stylesheet" href="css/sections.css" />
-  <link rel="stylesheet" href="css/animations.css" />
-  <link rel="stylesheet" href="css/mobile.css" />
+  <link rel="stylesheet" href="css/design-system.css" />
   <link rel="stylesheet" href="css/premium.css" />
 </head>
 <body class="akvalife-home">
+
+  <!-- Skip link -->
   <a class="skip-link" href="#catalog">Перейти к каталогу</a>
+
+  <!-- SVG sprite (unchanged) -->
   <svg class="svg-sprite" aria-hidden="true">
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3C8.9 6.8 6 10.3 6 14a6 6 0 0 0 12 0c0-3.7-2.9-7.2-6-11Z"/><path d="M9 14.5c.7 1.4 1.8 2.1 3.4 2.1"/></symbol>
     <symbol id="i-h2" viewBox="0 0 24 24"><circle cx="7" cy="13" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M9.8 11.6l4.6-1.6"/><path d="M5.3 13h3.4M15.6 9h2.8"/></symbol>
@@ -43,92 +40,173 @@
     <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
   </svg>
 
-  <div class="page-shell">
-    <header class="site-header" data-header>
-      <a class="brand" href="#top" aria-label="AkvaLife">
-        <img class="brand-mark" src="assets/images/products/logo_black.png" alt="AkvaLife" />
-      </a>
-      <nav class="nav" aria-label="Главная навигация">
-        <a href="#catalog">Каталог</a>
-        <a href="#why">Почему мы</a>
-        <a href="#reviews">Отзывы</a>
-      </nav>
-      <button class="mobile-menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-header-menu" data-mobile-menu-toggle>
+  <!-- ── SCROLL PROGRESS ── -->
+  <div class="ds-progress" id="ds-progress" aria-hidden="true"></div>
+
+  <!-- ================================================================
+       HEADER
+       ================================================================ -->
+  <header class="ds-header" data-header>
+    <a class="ds-header__brand" href="#top" aria-label="AkvaLife — на главную">
+      <img class="ds-header__logo" src="assets/images/products/logo_black.png" alt="AkvaLife" />
+      <span class="ds-header__name">AkvaLife</span>
+    </a>
+
+    <nav class="ds-header__nav" aria-label="Главная навигация">
+      <a href="#ecosystem">Экосистема</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#why">Почему мы</a>
+      <a href="#reviews">Отзывы</a>
+    </nav>
+
+    <div class="ds-header__right">
+      <a class="ds-header__phone" href="tel:88005050855">8-800-505-08-55</a>
+      <button class="ds-header__cta ds-btn ds-btn--outline" type="button" data-quick-order-open>Быстрый заказ</button>
+      <button class="ds-header__toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="ds-mobile-nav" data-mobile-menu-toggle>
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
         <span aria-hidden="true"></span>
       </button>
-      <a class="header-phone" href="tel:88005050855">8-800-505-08-55</a>
-      <nav class="mobile-header-menu" id="mobile-header-menu" aria-label="Мобильная навигация" data-mobile-menu hidden>
-        <a href="#ecosystem">Экосистема</a>
-        <a href="#catalog">Каталог</a>
-        <a href="#why">Почему мы</a>
-        <a href="#reviews">Отзывы</a>
-      </nav>
-    </header>
+    </div>
 
-    <main id="top">
-      <section class="hero section" id="hero">
-        <div class="container hero-shell">
-          <h1 class="hero-title" aria-label="Здоровье начинается с правильной ионизированной воды">
-            <span class="hero-title__line hero-title__line--top">Здоровье начинается с правильной</span>
-            <span class="hero-title__line hero-title__line--accent">ионизированной воды</span>
+    <nav class="ds-header__mobile" id="ds-mobile-nav" aria-label="Мобильная навигация" data-mobile-menu hidden>
+      <a href="#ecosystem">Экосистема</a>
+      <a href="#catalog">Каталог</a>
+      <a href="#why">Почему мы</a>
+      <a href="#reviews">Отзывы</a>
+      <a href="tel:88005050855">8-800-505-08-55</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ================================================================
+         HERO
+         ================================================================ -->
+    <section class="ds-hero hero section" id="hero">
+      <!-- Background video -->
+      <div class="ds-hero__bg">
+        <video
+          class="ds-hero__video hero-video"
+          autoplay muted loop playsinline preload="metadata"
+          poster="assets/images/products/gen8.png"
+          aria-hidden="true"
+        >
+          <source src="assets/video/AkvaLand.webm" type="video/webm" />
+        </video>
+        <div class="ds-hero__overlay"></div>
+        <div class="ds-hero__grid" aria-hidden="true"></div>
+      </div>
+
+      <!-- Body -->
+      <div class="ds-hero__body hero-shell">
+        <div class="ds-hero__inner ds-container">
+
+          <div class="ds-hero__badge">
+            <span class="ds-hero__badge-dot" aria-hidden="true"></span>
+            <span class="ds-hero__badge-text">Экосистема здоровья для дома</span>
+          </div>
+
+          <h1
+            class="ds-hero__headline hero-title"
+            aria-label="Здоровье начинается с правильной ионизированной воды"
+          >
+            <span class="hero-title__line hero-title__line--top">Здоровье начинается<br>с правильной</span>
+            <span class="hero-title__line hero-title__line--accent"><em>ионизированной воды</em></span>
           </h1>
 
-          <div class="hero-media" aria-label="Ионизатор воды AkvaLife в работе">
-            <video
-              class="hero-video"
-              autoplay
-              muted
-              loop
-              playsinline
-              preload="metadata"
-              poster="assets/images/products/gen8.png"
-            >
-              <source src="assets/video/AkvaLand.webm" type="video/webm" />
-            </video>
-          </div>
+          <p class="ds-hero__sub">
+            AkvaLife создаёт экосистему продуктов для качества жизни: ионизаторы воды, генераторы водородной воды, увлажнители воздуха, пищевые добавки и нейростимуляторы.
+          </p>
 
-          <div class="hero-text">
-            <p>AkvaLife создаёт экосистему продуктов для качества жизни: ионизаторы воды, генераторы водородной воды, увлажнители воздуха, пищевые добавки и аппараты нейростимуляторы.</p>
-            <p>В основе вашего здоровья — качество воды, воздуха и окружающей среды.</p>
-          </div>
-
-          <div class="hero-action-stat-row" aria-label="Действия и показатели AkvaLife">
-            <div class="hero-action-group">
-              <a class="btn btn-primary" href="#catalog">Подобрать ионизатор воды</a>
-              <a class="btn btn-secondary" href="#ecosystem">Смотреть экосистему</a>
-            </div>
-            <div class="hero-stat-group" aria-label="Показатели доверия">
-              <article class="hero-stat"><b data-counter="300000" data-suffix="+">300 157+</b><span>семей</span></article>
-              <article class="hero-stat"><b data-counter="500" data-suffix="+">500+</b><span>партнёров</span></article>
-              <article class="hero-stat"><b data-counter="100" data-suffix="+">100+</b><span>клиник</span></article>
-              <article class="hero-stat"><b data-counter="15" data-suffix="+">15+</b><span>продуктов</span></article>
-            </div>
-          </div>
-
-          <div class="hero-category-row" aria-label="Категории экосистемы AkvaLife">
-            <span><svg><use href="#i-drop"></use></svg>Ионизаторы воды</span>
-            <span><svg><use href="#i-h2"></use></svg>Водородная вода</span>
-            <span><svg><use href="#i-leaf"></use></svg>Пищевые добавки</span>
-            <span><svg><use href="#i-air"></use></svg>Увлажнители воздуха</span>
-            <span><svg><use href="#i-pulse"></use></svg>Нейростимуляторы</span>
+          <div class="ds-hero__actions hero-action-group">
+            <a class="ds-btn ds-btn--primary btn btn-primary" href="#catalog">Подобрать ионизатор</a>
+            <a class="ds-btn ds-btn--outline btn btn-secondary" href="#ecosystem">Смотреть экосистему</a>
           </div>
         </div>
-      </section>
 
-
-      <section class="section ecosystem" id="ecosystem">
-        <div class="container section-head reveal">
-          <span class="kicker">Экосистема AkvaLife</span>
-          <div class="ecosystem-switch" data-eco-switch role="tablist" aria-label="Разделы экосистемы"><button class="eco-switch-item is-active" type="button" data-eco-target="water" role="tab" aria-selected="true" tabindex="0">Вода</button><button class="eco-switch-item" type="button" data-eco-target="air" role="tab" aria-selected="false" tabindex="-1">Воздух</button><button class="eco-switch-item" type="button" data-eco-target="supplements" role="tab" aria-selected="false" tabindex="-1">БАД</button><button class="eco-switch-item" type="button" data-eco-target="neuro" role="tab" aria-selected="false" tabindex="-1">Нейростимуляторы</button></div>
+        <!-- Stats strip -->
+        <div class="ds-hero__stats hero-stat-group" aria-label="Показатели доверия">
+          <article class="ds-hero__stat hero-stat">
+            <span class="ds-hero__stat-num"><b data-counter="300000" data-suffix="+">300&thinsp;000+</b></span>
+            <span class="ds-hero__stat-lbl">семей</span>
+          </article>
+          <article class="ds-hero__stat hero-stat">
+            <span class="ds-hero__stat-num"><b data-counter="500" data-suffix="+">500+</b></span>
+            <span class="ds-hero__stat-lbl">партнёров</span>
+          </article>
+          <article class="ds-hero__stat hero-stat">
+            <span class="ds-hero__stat-num"><b data-counter="100" data-suffix="+">100+</b></span>
+            <span class="ds-hero__stat-lbl">клиник</span>
+          </article>
+          <article class="ds-hero__stat hero-stat">
+            <span class="ds-hero__stat-num"><b data-counter="15" data-suffix="+">15+</b></span>
+            <span class="ds-hero__stat-lbl">продуктов</span>
+          </article>
         </div>
-        <div class="container ecosystem-shell reveal" data-ecosystem>
-          <button class="carousel-arrow carousel-prev ecosystem-prev" type="button" aria-label="Предыдущий слайд экосистемы"><svg><use href="#i-arrow-left"></use></svg></button>
-          <div class="ecosystem-viewport">
+      </div>
+    </section>
+
+    <!-- ================================================================
+         ECO STRIP (category pills)
+         ================================================================ -->
+    <div class="ds-eco-strip" aria-label="Категории экосистемы AkvaLife">
+      <div class="ds-eco-strip__row hero-category-row">
+        <a class="ds-eco-strip__item" href="#ecosystem">
+          <span class="ds-eco-strip__icon" aria-hidden="true"><svg><use href="#i-drop"/></svg></span>
+          <span class="ds-eco-strip__lbl">Ионизаторы воды</span>
+        </a>
+        <a class="ds-eco-strip__item" href="#ecosystem">
+          <span class="ds-eco-strip__icon" aria-hidden="true"><svg><use href="#i-h2"/></svg></span>
+          <span class="ds-eco-strip__lbl">Водородная вода</span>
+        </a>
+        <a class="ds-eco-strip__item" href="#ecosystem">
+          <span class="ds-eco-strip__icon" aria-hidden="true"><svg><use href="#i-leaf"/></svg></span>
+          <span class="ds-eco-strip__lbl">Пищевые добавки</span>
+        </a>
+        <a class="ds-eco-strip__item" href="#ecosystem">
+          <span class="ds-eco-strip__icon" aria-hidden="true"><svg><use href="#i-air"/></svg></span>
+          <span class="ds-eco-strip__lbl">Увлажнители воздуха</span>
+        </a>
+        <a class="ds-eco-strip__item" href="#ecosystem">
+          <span class="ds-eco-strip__icon" aria-hidden="true"><svg><use href="#i-pulse"/></svg></span>
+          <span class="ds-eco-strip__lbl">Нейростимуляторы</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- ================================================================
+         ECOSYSTEM
+         ================================================================ -->
+    <section class="ds-section ds-section--mid ds-modes ecosystem" id="ecosystem">
+      <div class="ds-container">
+        <div class="ds-section__head ds-section__head--c section-head reveal">
+          <span class="ds-kicker ds-kicker--dark">Экосистема AkvaLife</span>
+          <h2 class="ds-title ds-title--lg">Один бренд — <em>пять направлений</em></h2>
+          <p class="ds-sub ds-sub--dark" style="margin-inline: auto; text-align: center;">
+            Вода, воздух, питание, восстановление и нейростимуляция — всё в рамках одной экосистемы.
+          </p>
+        </div>
+
+        <!-- Eco switch tabs — hooks kept for ecosystem.js -->
+        <div class="ecosystem-switch" data-eco-switch role="tablist" aria-label="Разделы экосистемы">
+          <button class="eco-switch-item is-active" type="button" data-eco-target="water"       role="tab" aria-selected="true"  tabindex="0">Вода</button>
+          <button class="eco-switch-item"           type="button" data-eco-target="air"         role="tab" aria-selected="false" tabindex="-1">Воздух</button>
+          <button class="eco-switch-item"           type="button" data-eco-target="supplements" role="tab" aria-selected="false" tabindex="-1">БАД</button>
+          <button class="eco-switch-item"           type="button" data-eco-target="neuro"       role="tab" aria-selected="false" tabindex="-1">Нейростимуляторы</button>
+        </div>
+
+        <!-- Carousel shell — hooks kept for ecosystem.js -->
+        <div class="ecosystem-shell reveal" data-ecosystem style="position:relative;">
+          <button class="carousel-arrow carousel-prev ecosystem-prev" type="button" aria-label="Предыдущий слайд экосистемы">
+            <svg><use href="#i-arrow-left"/></svg>
+          </button>
+
+          <div class="ecosystem-viewport" style="overflow:hidden;">
             <div class="ecosystem-track" data-ecosystem-track>
-              <article class="ecosystem-slide is-water" data-eco-key="water">
 
+              <!-- ── SLIDE: WATER ── -->
+              <article class="ecosystem-slide is-water" data-eco-key="water">
                 <h3>Один прибор — несколько режимов воды</h3>
                 <p class="ecosystem-lead">Выберите режим — и получите нужный тип воды: щелочную и кислотную, водородную или серебряную.</p>
                 <div class="water-layout">
@@ -138,21 +216,22 @@
                         class="water-device-image"
                         src="assets/images/products/ionizer_akvalife.webp"
                         alt="Ионизатор воды AkvaLife"
-                        width="560"
-                        height="520"
-                        loading="eager"
-                        decoding="async"
+                        width="560" height="520"
+                        loading="eager" decoding="async"
                       />
                     </div>
                     <h5 class="water-product-title">AkvaLife Premium</h5>
                     <p class="water-product-lead">Флагман. Готовит 4 типа воды.</p>
-                    <div class="ecosystem-actions"><button class="btn btn-secondary" type="button" data-principle="water">Принцип работы</button><button class="btn btn-primary" type="button" data-select-category="water">Выбрать модель</button></div>
+                    <div class="ecosystem-actions">
+                      <button class="btn btn-secondary ds-btn ds-btn--outline" type="button" data-principle="water">Принцип работы</button>
+                      <button class="btn btn-primary ds-btn ds-btn--primary"   type="button" data-select-category="water">Выбрать модель</button>
+                    </div>
                   </div>
                   <div class="mode-flow-line water-flow-line" aria-hidden="true"></div>
                   <div class="mode-cards">
                     <article class="mode-card mode-ionization">
-                                            <b>Щелочная + кислотная вода</b>
-                      <div class="submode alkaline"><span class="mode-badge">для ежедневного питья</span><b>Щелочная</b><span>pH 8.0–11.2 · ОВП до −900 мВ</span><p>Антиоксидантная поддержка. Помогает нейтрализовать избыток свободных радикалов. Для ежедневного питьевого режима (рН 8.0-9.4) и кулинарии.</p></div>
+                      <b>Щелочная + кислотная вода</b>
+                      <div class="submode alkaline"><span class="mode-badge">для ежедневного питья</span><b>Щелочная</b><span>pH 8.0–11.2 · ОВП до −900 мВ</span><p>Антиоксидантная поддержка. Помогает нейтрализовать избыток свободных радикалов. Для ежедневного питьевого режима (рН 8.0–9.4) и кулинарии.</p></div>
                       <div class="submode acidic"><span class="mode-badge">для ухода за кожей</span><b>Кислотная</b><span>pH 2.5–6.0 · ОВП до +1000 мВ</span><p>Антибактериальные и антисептические свойства. Активна против стафилококков, стрептококков, E. coli. Для кожи, ухода и быта.</p></div>
                     </article>
                     <article class="mode-card hydrogen"><span class="mode-badge">для восстановления</span><b>Водородная вода</b><span>H₂ до 300 ppb · ОВП ≈ −200 мВ</span><p>Молекулярный водород — селективный антиоксидант. Поддерживает восстановление после нагрузок и энергетический тонус.</p></article>
@@ -160,8 +239,9 @@
                   </div>
                 </div>
               </article>
-              <article class="ecosystem-slide is-water is-hydrogen-water" data-eco-key="water">
 
+              <!-- ── SLIDE: HYDROGEN WATER ── -->
+              <article class="ecosystem-slide is-water is-hydrogen-water" data-eco-key="water">
                 <h3>Водородная вода</h3>
                 <p class="ecosystem-lead">Компактный генератор водородной воды для дома, офиса, поездок и ежедневного питьевого режима.</p>
                 <div class="water-layout hydrogen-water-layout">
@@ -171,24 +251,23 @@
                     </div>
                     <h5 class="water-product-title">Генератор водородной воды AkvaLife</h5>
                     <p class="water-product-lead">H₂-вода, мягкий вкус и режим ингаляций в компактном формате.</p>
-                    <div class="ecosystem-actions"><button class="btn btn-secondary" type="button" data-principle="hydrogen-water">Принцип работы</button><button class="btn btn-primary" type="button" data-select-category="hydrogen">Выбрать модель</button></div>
+                    <div class="ecosystem-actions">
+                      <button class="btn btn-secondary ds-btn ds-btn--outline" type="button" data-principle="hydrogen-water">Принцип работы</button>
+                      <button class="btn btn-primary ds-btn ds-btn--primary"   type="button" data-select-category="hydrogen">Выбрать модель</button>
+                    </div>
                   </div>
                   <div class="mode-flow-line water-flow-line" aria-hidden="true"></div>
                   <div class="mode-cards hydrogen-water-cards">
-                    <article class="mode-card hydrogen"><b>Водородная вода</b><p>Вода, насыщенная молекулярным водородом для ежедневного питьевого режима.
-Помогает поддерживать активный образ жизни, восстановление после нагрузок и антиоксидантную защиту организма.
-Концентрация водорода до 1000 ppb</p></article>
-                    <article class="mode-card alkaline"><b>Щелочная вода</b><p>Минеральные шарики изменяют pH воды, делая её щелочной и более мягкой на вкус.
-Простое решение для тех, кто хочет получать щелочную воду в любом месте без стационарного ионизатора.</p></article>
-                    <article class="mode-card h2-breath"><b>Ингаляции водородом</b><p>Дополнительный режим с канюлей для ингаляции водородом.
-То, что раньше было доступно преимущественно в специализированных центрах и санаториях, теперь можно использовать дома, на работе или в путешествии.</p></article>
-                    <article class="mode-card portable"><b>Компактный формат</b><p>Один прибор для дома, офиса, поездок и тренировок.
-Просто налейте воду, выберите режим и наслаждайтесь водородной водой в любое время.</p></article>
+                    <article class="mode-card hydrogen"><b>Водородная вода</b><p>Вода, насыщенная молекулярным водородом для ежедневного питьевого режима. Помогает поддерживать активный образ жизни, восстановление после нагрузок и антиоксидантную защиту организма. Концентрация водорода до 1000 ppb</p></article>
+                    <article class="mode-card alkaline"><b>Щелочная вода</b><p>Минеральные шарики изменяют pH воды, делая её щелочной и более мягкой на вкус. Простое решение для тех, кто хочет получать щелочную воду в любом месте без стационарного ионизатора.</p></article>
+                    <article class="mode-card h2-breath"><b>Ингаляции водородом</b><p>Дополнительный режим с канюлей для ингаляции водородом. То, что раньше было доступно преимущественно в специализированных центрах и санаториях, теперь можно использовать дома, на работе или в путешествии.</p></article>
+                    <article class="mode-card portable"><b>Компактный формат</b><p>Один прибор для дома, офиса, поездок и тренировок. Просто налейте воду, выберите режим и наслаждайтесь водородной водой в любое время.</p></article>
                   </div>
                 </div>
               </article>
-              <article class="ecosystem-slide is-air" data-eco-key="air">
 
+              <!-- ── SLIDE: AIR ── -->
+              <article class="ecosystem-slide is-air" data-eco-key="air">
                 <h3>Комфортный воздух дома каждый день</h3>
                 <p class="ecosystem-lead">Мягкое ультразвуковое увлажнение для комфортного микроклимата дома.</p>
                 <div class="air-layout">
@@ -199,42 +278,23 @@
                     <div class="air-product-content">
                       <h3 class="air-product-title">Увлажнитель воздуха AkvaLife</h3>
                       <div class="air-actions ecosystem-actions">
-                        <button class="btn btn-secondary" type="button" data-rutube-video-trigger>Посмотреть видеообзор</button>
-                        <button class="btn btn-primary" type="button" data-select-category="humidifiers">Выбрать модель</button>
+                        <button class="btn btn-secondary ds-btn ds-btn--outline" type="button" data-rutube-video-trigger>Посмотреть видеообзор</button>
+                        <button class="btn btn-primary ds-btn ds-btn--primary"   type="button" data-select-category="humidifiers">Выбрать модель</button>
                       </div>
                     </div>
                   </div>
                   <div class="air-cards">
-                    <article class="air-card">
-
-                      <b>Комфортная влажность</b>
-                      <p>Поддерживает мягкий и здоровый микроклимат в спальне, детской, кабинете и гостиной. Помогает снизить ощущение сухости воздуха в отопительный сезон и в помещениях с кондиционированием.</p>
-                    </article>
-                    <article class="air-card">
-
-                      <b>Ультразвуковая технология</b>
-                      <p>Преобразует воду в мелкодисперсный холодный пар без нагрева воздуха. Увлажнение происходит деликатно, равномерно и комфортно для ежедневного использования.</p>
-                    </article>
-                    <article class="air-card">
-
-                      <b>Тихий формат</b>
-                      <p>Работает спокойно и ненавязчиво, без резкого шума и бульканья, поэтому подходит для вечернего использования, спальни и детской комнаты.</p>
-                    </article>
-                    <article class="air-card">
-
-                      <b>Стильный дизайн</b>
-                      <p>Минималистичный корпус AkvaLife легко вписывается в современный интерьер. Увлажнитель выглядит аккуратно, эстетично и уместно как дома, так и в рабочем пространстве.</p>
-                    </article>
-                    <article class="air-card">
-
-                      <b>Ночная подсветка</b>
-                      <p>Мягкая подсветка создаёт ощущение уюта в вечернее. Это функциональный и визуально комфортный элемент для спальни и зоны отдыха.</p>
-                    </article>
+                    <article class="air-card"><b>Комфортная влажность</b><p>Поддерживает мягкий и здоровый микроклимат в спальне, детской, кабинете и гостиной. Помогает снизить ощущение сухости воздуха в отопительный сезон и в помещениях с кондиционированием.</p></article>
+                    <article class="air-card"><b>Ультразвуковая технология</b><p>Преобразует воду в мелкодисперсный холодный пар без нагрева воздуха. Увлажнение происходит деликатно, равномерно и комфортно для ежедневного использования.</p></article>
+                    <article class="air-card"><b>Тихий формат</b><p>Работает спокойно и ненавязчиво, без резкого шума и бульканья, поэтому подходит для вечернего использования, спальни и детской комнаты.</p></article>
+                    <article class="air-card"><b>Стильный дизайн</b><p>Минималистичный корпус AkvaLife легко вписывается в современный интерьер. Увлажнитель выглядит аккуратно, эстетично и уместно как дома, так и в рабочем пространстве.</p></article>
+                    <article class="air-card"><b>Ночная подсветка</b><p>Мягкая подсветка создаёт ощущение уюта в вечернее. Это функциональный и визуально комфортный элемент для спальни и зоны отдыха.</p></article>
                   </div>
                 </div>
               </article>
-              <article class="ecosystem-slide is-supplements" data-eco-key="supplements">
 
+              <!-- ── SLIDE: SUPPLEMENTS ── -->
+              <article class="ecosystem-slide is-supplements" data-eco-key="supplements">
                 <h3>Пищевые добавки AkvaLife</h3>
                 <p class="ecosystem-lead">Ежедневная wellness-поддержка для энергии, восстановления и внутреннего баланса. Добавки AkvaLife дополняют экосистему воды, воздуха и ухода за организмом — без перегруза, сложных схем и лишней химии.</p>
                 <div class="supplements-layout">
@@ -244,30 +304,19 @@
                     </div>
                     <h5 class="supplements-title">Пищевые добавки AkvaLife</h5>
                     <div class="ecosystem-actions">
-                      <button class="btn btn-primary" type="button" data-select-category="supplements">Выбрать продукт</button>
+                      <button class="btn btn-primary ds-btn ds-btn--primary" type="button" data-select-category="supplements">Выбрать продукт</button>
                     </div>
                   </div>
                   <div class="supplements-cards">
-                    <article class="supplement-card">
-                      <span class="mode-badge">сон · стресс · мышцы</span>
-                      <b>Магний цитрат · мандарин и горная мята</b>
-                      <p>120 стиков на 4 месяца приёма. Поддержка нервной системы, мышц, сердца и восстановление после нагрузок.</p>
-                    </article>
-                    <article class="supplement-card">
-                      <span class="mode-badge">энергия · метаболизм</span>
-                      <b>Цикл Кребса плюс</b>
-                      <p>Витаминно-энергетический комплекс с натуральными экстрактами для поддержки клеточной энергии, обмена веществ и поддержание тонуса.</p>
-                    </article>
-                    <article class="supplement-card">
-                      <span class="mode-badge">иммунитет · восстановление</span>
-                      <b>Клеточный сок байкальской пихты</b>
-                      <p>Натуральный концентрат хвои для поддержки иммунитета, восстановления и антиоксидантной защиты.</p>
-                    </article>
+                    <article class="supplement-card"><span class="mode-badge">сон · стресс · мышцы</span><b>Магний цитрат · мандарин и горная мята</b><p>120 стиков на 4 месяца приёма. Поддержка нервной системы, мышц, сердца и восстановление после нагрузок.</p></article>
+                    <article class="supplement-card"><span class="mode-badge">энергия · метаболизм</span><b>Цикл Кребса плюс</b><p>Витаминно-энергетический комплекс с натуральными экстрактами для поддержки клеточной энергии, обмена веществ и поддержание тонуса.</p></article>
+                    <article class="supplement-card"><span class="mode-badge">иммунитет · восстановление</span><b>Клеточный сок байкальской пихты</b><p>Натуральный концентрат хвои для поддержки иммунитета, восстановления и антиоксидантной защиты.</p></article>
                   </div>
                 </div>
               </article>
-              <article class="ecosystem-slide is-neuro" data-eco-key="neuro">
 
+              <!-- ── SLIDE: NEURO ── -->
+              <article class="ecosystem-slide is-neuro" data-eco-key="neuro">
                 <h3>Аппараты Нейродэнс для физиотерапии и снижения болевых ощущений</h3>
                 <p class="ecosystem-lead">Чрескожная динамическая электронейростимуляция для домашнего и профессионального применения: компактный Аксон для быстрой противоболевой помощи и функциональный ПКМ для расширенных программ воздействия.</p>
                 <div class="neuro-layout">
@@ -277,272 +326,288 @@
                     </div>
                     <h5 class="neuro-title">Нейродэнс Аксон и ПКМ</h5>
                     <div class="ecosystem-actions">
-                      <button class="btn btn-secondary" type="button" data-principle="neuro">Принцип работы</button>
-                      <button class="btn btn-primary" type="button" data-select-category="neuro">Выбрать модель</button>
+                      <button class="btn btn-secondary ds-btn ds-btn--outline" type="button" data-principle="neuro">Принцип работы</button>
+                      <button class="btn btn-primary ds-btn ds-btn--primary"   type="button" data-select-category="neuro">Выбрать модель</button>
                     </div>
                   </div>
                   <div class="neuro-cards">
-                    <article class="neuro-card">
-
-                      <b>Импульсы низкой частоты</b>
-                      <p>Аппараты воздействуют на выбранную зону импульсами электрического тока низкой частоты. Для домашней физиотерапии и профилактики.</p>
-                    </article>
-                    <article class="neuro-card">
-
-                      <b>Аксон — компактный формат</b>
-                      <p>Портативный противоболевой прибор для локального воздействия на область боли и зоны дискомфорта. Подходит для домашнего применения.</p>
-                    </article>
-                    <article class="neuro-card">
-
-                      <b>ПКМ — расширенные программы</b>
-                      <p>Универсальный аппарат с режимами и программами для динамической электронейростимуляции. Подходит для более широких сценариев применения.</p>
-                    </article>
+                    <article class="neuro-card"><b>Импульсы низкой частоты</b><p>Аппараты воздействуют на выбранную зону импульсами электрического тока низкой частоты. Для домашней физиотерапии и профилактики.</p></article>
+                    <article class="neuro-card"><b>Аксон — компактный формат</b><p>Портативный противоболевой прибор для локального воздействия на область боли и зоны дискомфорта. Подходит для домашнего применения.</p></article>
+                    <article class="neuro-card"><b>ПКМ — расширенные программы</b><p>Универсальный аппарат с режимами и программами для динамической электронейростимуляции. Подходит для более широких сценариев применения.</p></article>
                     <p class="neuro-disclaimer">Использовать согласно инструкции. При наличии противопоказаний, кардиостимулятора, беременности, острых состояний или хронических заболеваний требуется консультация специалиста.</p>
                   </div>
                 </div>
               </article>
-            </div>
-          </div>
-          <button class="carousel-arrow carousel-next ecosystem-next" type="button" aria-label="Следующий слайд экосистемы"><svg><use href="#i-arrow-right"></use></svg></button>
-        </div>
-      </section>
 
-      <div class="akva-modal" data-universal-modal aria-hidden="true">
-        <div class="akva-modal-backdrop" data-modal-close></div>
-        <div class="akva-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="akva-modal-title" tabindex="-1">
-          <button type="button" class="akva-modal-close" aria-label="Закрыть" data-modal-close>×</button>
-          <h3 id="akva-modal-title"></h3>
-          <div class="akva-modal-content" data-modal-content></div>
-        </div>
+            </div><!-- /ecosystem-track -->
+          </div><!-- /ecosystem-viewport -->
+
+          <button class="carousel-arrow carousel-next ecosystem-next" type="button" aria-label="Следующий слайд экосистемы">
+            <svg><use href="#i-arrow-right"/></svg>
+          </button>
+        </div><!-- /data-ecosystem -->
+      </div><!-- /ds-container -->
+    </section>
+
+    <!-- Universal modal (data-universal-modal) -->
+    <div class="akva-modal" data-universal-modal aria-hidden="true">
+      <div class="akva-modal-backdrop" data-modal-close></div>
+      <div class="akva-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="akva-modal-title" tabindex="-1">
+        <button type="button" class="akva-modal-close" aria-label="Закрыть" data-modal-close>×</button>
+        <h3 id="akva-modal-title"></h3>
+        <div class="akva-modal-content" data-modal-content></div>
       </div>
-      <div class="rutube-video-modal" data-rutube-video-modal hidden>
-        <div class="rutube-video-modal__backdrop" data-rutube-video-close></div>
-        <div class="rutube-video-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="rutube-video-title" tabindex="-1">
-          <button type="button" class="rutube-video-modal__close" aria-label="Закрыть видеообзор" data-rutube-video-close>×</button>
-          <div class="rutube-video-modal__head">
-            <p class="rutube-video-modal__eyebrow">Видеообзор</p>
-            <h2 id="rutube-video-title">Видеообзор увлажнителя воздуха AkvaLife</h2>
-          </div>
-          <div class="rutube-video-modal__frame" data-rutube-frame></div>
+    </div>
+
+    <!-- Rutube video modal -->
+    <div class="rutube-video-modal" data-rutube-video-modal hidden>
+      <div class="rutube-video-modal__backdrop" data-rutube-video-close></div>
+      <div class="rutube-video-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="rutube-video-title" tabindex="-1">
+        <button type="button" class="rutube-video-modal__close" aria-label="Закрыть видеообзор" data-rutube-video-close>×</button>
+        <div class="rutube-video-modal__head">
+          <p class="rutube-video-modal__eyebrow">Видеообзор</p>
+          <h2 id="rutube-video-title">Видеообзор увлажнителя воздуха AkvaLife</h2>
         </div>
+        <div class="rutube-video-modal__frame" data-rutube-frame></div>
       </div>
+    </div>
 
-      <section class="section catalog-section" id="catalog">
-        <div class="container section-head reveal">
-          <span class="kicker">Каталог</span>
-          <h2>Выберите продукт AkvaLife под вашу задачу</h2>
-
+    <!-- ================================================================
+         CATALOG
+         ================================================================ -->
+    <section class="ds-section ds-section--warm ds-catalog catalog-section" id="catalog">
+      <div class="ds-container">
+        <div class="ds-section__head section-head reveal">
+          <span class="ds-kicker ds-kicker--light">Каталог</span>
+          <h2 class="ds-title ds-title--lg ds-title--light">Выберите продукт <em style="background:linear-gradient(118deg,#333,#666,#333);-webkit-background-clip:text;background-clip:text;color:transparent;animation:none;">под вашу задачу</em></h2>
         </div>
-        <div class="container catalog-wrap reveal">
+        <div class="catalog-wrap reveal">
           <div class="catalog-tabs" data-product-tabs aria-label="Фильтр категорий товаров"></div>
           <div class="carousel-shell" data-carousel>
-            <button class="carousel-arrow carousel-prev" type="button" aria-label="Предыдущий товар"><svg><use href="#i-arrow-left"></use></svg></button>
+            <button class="carousel-arrow carousel-prev" type="button" aria-label="Предыдущий товар">
+              <svg><use href="#i-arrow-left"/></svg>
+            </button>
             <div class="carousel-viewport">
               <div class="carousel-track" data-carousel-track aria-live="polite"></div>
             </div>
-            <button class="carousel-arrow carousel-next" type="button" aria-label="Следующий товар"><svg><use href="#i-arrow-right"></use></svg></button>
+            <button class="carousel-arrow carousel-next" type="button" aria-label="Следующий товар">
+              <svg><use href="#i-arrow-right"/></svg>
+            </button>
           </div>
-          <div class="center-action"><a class="btn btn-secondary" href="https://akvalife.club/catalog/">Смотреть все продукты</a></div>
-        </div>
-      </section>
-
-
-
-
-      <section class="section advantages" id="why" aria-labelledby="why-title">
-        <div class="container advantages-panel reveal">
-          <div class="section-head advantages-head">
-            <span class="kicker">Почему AkvaLife</span>
-            <h2 id="why-title">Почему выбирают AkvaLife?</h2>
-            <p>AkvaLife создаёт экосистему для вашего здоровья: качественные ионизаторы, сервисная поддержка и помощь экспертов на каждом этапе.</p>
-          </div>
-          <div class="advantages-rail" aria-label="Ключевые направления доверия AkvaLife">
-            <span>Производство</span>
-            <span>Экспертиза</span>
-            <span>Медицина</span>
-            <span>Сервис</span>
-            <span>Сопровождение</span>
-          </div>
-          <div class="advantages-grid">
-            <article class="adv-card reveal">
-              <span class="adv-icon" aria-hidden="true"><svg focusable="false"><use href="#i-engineering"></use></svg></span>
-              <h3>Собственное производство</h3>
-              <p>Разработка и производство ключевых компонентов силами собственного конструкторского бюро. Не перепродажа импортных устройств — создание с нуля. Контроль качества на каждом этапе.</p>
-            </article>
-            <article class="adv-card reveal">
-              <span class="adv-icon" aria-hidden="true"><svg focusable="false"><use href="#i-timeline"></use></svg></span>
-              <h3>15+ лет экспертизы</h3>
-              <p>За эти годы мы глубоко изучили рынок и знаем об ионизаторах всё, что нужно для вашего здоровья. Каждое поколение устройства — результат реального пользовательского опыта, а не маркетинговых решений.</p>
-            </article>
-            <article class="adv-card reveal">
-              <span class="adv-icon" aria-hidden="true"><svg focusable="false"><use href="#i-clinic"></use></svg></span>
-              <h3>Работа с врачами</h3>
-              <p>100+ клиник, врачи и нутрициологи в партнёрской сети. Доверие, выстроенное через профессиональное сообщество, а не рекламные обещания.</p>
-            </article>
-            <article class="adv-card reveal">
-              <span class="adv-icon" aria-hidden="true"><svg focusable="false"><use href="#i-orbit"></use></svg></span>
-              <h3>Экосистемный подход</h3>
-              <p>Не отдельный прибор, а система продуктов для воды, воздуха и здоровья. Клиент входит в экосистему и остаётся в ней надолго.</p>
-            </article>
-            <article class="adv-card reveal">
-              <span class="adv-icon" aria-hidden="true"><svg focusable="false"><use href="#i-guidance"></use></svg></span>
-              <h3>Обучение и сопровождение</h3>
-              <p>Обучаем партнёров и клиентов правильному использованию. Консультации, FAQ, дорожные карты применения и поддержка после покупки. Это редкость на рынке.</p>
-            </article>
-            <article class="adv-card reveal">
-              <span class="adv-icon" aria-hidden="true"><svg focusable="false"><use href="#i-service"></use></svg></span>
-              <h3>Сервис и гарантия</h3>
-              <p>Собственный колл-центр и гарантийное обслуживание. Персональный менеджер для ключевых клиентов. Гарантия 3 года на прибор, 7 лет на электроды.</p>
-            </article>
+          <div class="center-action">
+            <a class="ds-btn ds-btn--ghost-light btn btn-secondary" href="https://akvalife.club/catalog/">Смотреть все продукты</a>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section reviews" id="reviews">
-        <div class="container section-head review-head reveal">
-          <span class="kicker">Отзывы</span>
-          <h2>Отзывы покупателей и врачей</h2>
-          <p>Отзывы наших покупателей, а также мнение профессионального сообщества</p>
+    <!-- ================================================================
+         WHY / ADVANTAGES
+         ================================================================ -->
+    <section class="ds-section ds-section--dark ds-why advantages" id="why" aria-labelledby="why-title">
+      <div class="ds-container">
+        <div class="ds-section__head advantages-head section-head reveal">
+          <span class="ds-kicker ds-kicker--dark">Почему AkvaLife</span>
+          <h2 class="ds-title ds-title--lg" id="why-title">Доверие, <em>выстроенное годами</em></h2>
+          <p class="ds-sub ds-sub--dark">AkvaLife создаёт экосистему для вашего здоровья: качественные ионизаторы, сервисная поддержка и помощь экспертов на каждом этапе.</p>
         </div>
-        <div class="container reviews-panel reveal">
+
+        <!-- advantages-rail hidden by design-system.css (.advantages-rail { display:none }) -->
+        <div class="advantages-rail" aria-hidden="true">
+          <span>Производство</span><span>Экспертиза</span><span>Медицина</span><span>Сервис</span><span>Сопровождение</span>
+        </div>
+
+        <div class="ds-why__grid advantages-grid advantages-panel">
+          <article class="ds-why__card adv-card reveal">
+            <span class="ds-why__icon adv-icon" aria-hidden="true"><svg><use href="#i-engineering"/></svg></span>
+            <h3>Собственное производство</h3>
+            <p>Разработка и производство ключевых компонентов силами собственного конструкторского бюро. Не перепродажа импортных устройств — создание с нуля. Контроль качества на каждом этапе.</p>
+          </article>
+          <article class="ds-why__card adv-card reveal">
+            <span class="ds-why__icon adv-icon" aria-hidden="true"><svg><use href="#i-timeline"/></svg></span>
+            <h3>15+ лет экспертизы</h3>
+            <p>За эти годы мы глубоко изучили рынок и знаем об ионизаторах всё, что нужно для вашего здоровья. Каждое поколение устройства — результат реального пользовательского опыта.</p>
+          </article>
+          <article class="ds-why__card adv-card reveal">
+            <span class="ds-why__icon adv-icon" aria-hidden="true"><svg><use href="#i-clinic"/></svg></span>
+            <h3>Работа с врачами</h3>
+            <p>100+ клиник, врачи и нутрициологи в партнёрской сети. Доверие, выстроенное через профессиональное сообщество, а не рекламные обещания.</p>
+          </article>
+          <article class="ds-why__card adv-card reveal">
+            <span class="ds-why__icon adv-icon" aria-hidden="true"><svg><use href="#i-orbit"/></svg></span>
+            <h3>Экосистемный подход</h3>
+            <p>Не отдельный прибор, а система продуктов для воды, воздуха и здоровья. Клиент входит в экосистему и остаётся в ней надолго.</p>
+          </article>
+          <article class="ds-why__card adv-card reveal">
+            <span class="ds-why__icon adv-icon" aria-hidden="true"><svg><use href="#i-guidance"/></svg></span>
+            <h3>Обучение и сопровождение</h3>
+            <p>Обучаем партнёров и клиентов правильному использованию. Консультации, FAQ, дорожные карты применения и поддержка после покупки.</p>
+          </article>
+          <article class="ds-why__card adv-card reveal">
+            <span class="ds-why__icon adv-icon" aria-hidden="true"><svg><use href="#i-service"/></svg></span>
+            <h3>Сервис и гарантия</h3>
+            <p>Собственный колл-центр и гарантийное обслуживание. Персональный менеджер для ключевых клиентов. Гарантия 3 года на прибор, 7 лет на электроды.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         REVIEWS
+         ================================================================ -->
+    <section class="ds-section ds-reviews reviews" id="reviews">
+      <div class="ds-container">
+        <div class="ds-section__head ds-section__head--c section-head review-head reveal">
+          <span class="ds-kicker ds-kicker--light">Отзывы</span>
+          <h2 class="ds-title ds-title--lg ds-title--light">Отзывы <em style="background:linear-gradient(118deg,#333,#666,#333);-webkit-background-clip:text;background-clip:text;color:transparent;animation:none;">покупателей и врачей</em></h2>
+          <p class="ds-sub ds-sub--light" style="margin-inline:auto;text-align:center;">Отзывы наших покупателей, а также мнение профессионального сообщества</p>
+        </div>
+        <div class="reviews-panel reveal">
           <div class="review-tabs" data-review-tabs></div>
           <div class="reviews-grid" data-reviews-grid aria-live="polite"></div>
           <p class="reviews-status" data-reviews-status aria-live="polite"></p>
           <div class="review-actions">
-            <button class="btn btn-secondary reviews-more" type="button" data-reviews-more hidden>Показать ещё</button>
+            <button class="reviews-more ds-btn ds-btn--ghost-light btn btn-secondary" type="button" data-reviews-more hidden>Показать ещё</button>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="section final-cta" id="cta">
-        <div class="container cta-panel reveal">
+    <!-- ================================================================
+         CTA
+         ================================================================ -->
+    <section class="ds-section ds-cta final-cta" id="cta">
+      <div class="ds-container">
+        <div class="ds-cta__grid cta-panel reveal">
           <div class="cta-copy">
-            <span class="kicker">Бесплатная консультация</span>
-            <h2>Не знаете, с чего начать?</h2>
-            <p>Специалисты AkvaLife помогут подобрать ионизатор или другой продукт экосистемы под ваши задачи, образ жизни и бюджет. Бесплатная консультация.</p>
-            <div class="cta-actions">
-              <a class="btn btn-primary" href="tel:88005050855">Позвонить нам</a>
-              <a class="btn btn-secondary" href="#catalog">Перейти в каталог</a>
+            <span class="ds-kicker ds-kicker--dark">Бесплатная консультация</span>
+            <h2 class="ds-cta__title ds-title ds-title--lg">Не знаете, <em>с чего начать?</em></h2>
+            <p class="ds-cta__sub">Специалисты AkvaLife помогут подобрать ионизатор или другой продукт экосистемы под ваши задачи, образ жизни и бюджет. Бесплатная консультация.</p>
+            <div class="ds-cta__actions cta-actions">
+              <a class="ds-btn ds-btn--primary btn btn-primary" href="tel:88005050855">Позвонить нам</a>
+              <a class="ds-btn ds-btn--outline btn btn-secondary" href="#catalog">Перейти в каталог</a>
             </div>
           </div>
-          <div class="contacts-card" aria-label="Контакты AkvaLife">
-            <div>
-              <b>Колл-центр</b>
-              <a href="tel:88005050855">8-800-505-08-55</a>
-              <a href="tel:+74952480808">+7 (495) 248-08-08</a>
-              <span>Каждый день, 9:00–19:00 по МСК</span>
-            </div>
-            <div class="contacts-card-social">
+          <div class="ds-cta__card contacts-card" aria-label="Контакты AkvaLife">
+            <span class="ds-cta__card-label">Колл-центр</span>
+            <a class="ds-cta__phone" href="tel:88005050855">8-800-505-08-55</a>
+            <a class="ds-cta__phone2" href="tel:+74952480808">+7 (495) 248-08-08</a>
+            <span class="ds-cta__hours">Каждый день, 9:00–19:00 по МСК</span>
+            <div class="ds-cta__social contacts-card-social">
               <button class="social-channels-button" type="button" data-social-modal-open>
                 Наши соцсети и каналы
               </button>
             </div>
           </div>
         </div>
-      </section>
-      <div class="social-modal" data-social-modal aria-hidden="true" hidden>
-        <div class="social-modal__backdrop" data-social-modal-backdrop></div>
-        <div class="social-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="social-modal-title" aria-describedby="social-modal-description" tabindex="-1">
-          <button class="social-modal__close" type="button" data-social-modal-close aria-label="Закрыть окно соцсетей">×</button>
-          <p class="social-modal__eyebrow">AkvaLife online</p>
-          <h2 id="social-modal-title">Соцсети и каналы AkvaLife</h2>
-          <p id="social-modal-description" class="social-modal__description">Следите за новостями, обзорами и полезными материалами AkvaLife в удобной для вас сети.</p>
-          <div class="social-modal__grid" aria-label="Ссылки на соцсети AkvaLife">
-            <a class="social-modal__item" href="https://t.me/akvalifewater" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram AkvaLife">
-              <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/tg.webp" alt="" loading="lazy"></span>
-              <span class="social-modal__text"><strong>Telegram</strong><small>t.me/akvalifewater</small></span>
-            </a>
-            <a class="social-modal__item" href="https://max.ru/id5040143861_biz" target="_blank" rel="noopener noreferrer" aria-label="Открыть MAX AkvaLife">
-              <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/max.webp" alt="" loading="lazy"></span>
-              <span class="social-modal__text"><strong>MAX</strong><small>max.ru/id5040143861_biz</small></span>
-            </a>
-            <a class="social-modal__item" href="https://dzen.ru/akvalifewater" target="_blank" rel="noopener noreferrer" aria-label="Открыть Дзен AkvaLife">
-              <span class="social-modal__icon"><img src="assets/images/icon/dzen.webp" alt="Дзен" width="30" height="30" decoding="async"></span>
-              <span class="social-modal__text"><strong>Дзен</strong><small>dzen.ru/akvalifewater</small></span>
-            </a>
-            <a class="social-modal__item" href="https://vk.com/akvalifeclub" target="_blank" rel="noopener noreferrer" aria-label="Открыть VK AkvaLife">
-              <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/vk.webp" alt="" loading="lazy"></span>
-              <span class="social-modal__text"><strong>VK</strong><small>vk.com/akvalifeclub</small></span>
-            </a>
-            <a class="social-modal__item" href="https://youtube.com/@akvalife_club" target="_blank" rel="noopener noreferrer" aria-label="Открыть YouTube AkvaLife">
-              <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/youtube.webp" alt="" loading="lazy"></span>
-              <span class="social-modal__text"><strong>YouTube</strong><small>@akvalife_club</small></span>
-            </a>
-            <a class="social-modal__item" href="https://rutube.ru/channel/39482054/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Rutube AkvaLife">
-              <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/rutube.webp" alt="" loading="lazy"></span>
-              <span class="social-modal__text"><strong>Rutube</strong><small>rutube.ru/channel/39482054</small></span>
-            </a>
-          </div>
-        </div>
       </div>
+    </section>
 
-
-      <button class="quick-order-fab" type="button" data-quick-order-open aria-label="Открыть форму быстрого заказа">
-        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
-          <path d="M7.5 4.5h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"></path>
-          <path d="M9 8.5h6M9 12h6M9 15.5h3.5"></path>
-        </svg>
-        <span>Быстрый заказ</span>
-      </button>
-
-      <div class="quick-order-modal" data-quick-order-modal aria-hidden="true">
-        <div class="quick-order-backdrop" data-quick-order-backdrop></div>
-        <div class="quick-order-dialog" data-quick-order-dialog role="dialog" aria-modal="true" aria-labelledby="quick-order-title" tabindex="-1">
-          <button class="quick-order-close" type="button" data-quick-order-close aria-label="Закрыть форму быстрого заказа">×</button>
-          <h3 id="quick-order-title">Быстрый заказ</h3>
-          <p class="quick-order-subtitle">Оставьте контакт — специалист AkvaLife поможет подобрать продукт и ответит на вопросы.</p>
-
-          <form class="quick-order-form" data-quick-order-form>
-            <label class="quick-order-field">Имя
-              <input type="text" name="name" autocomplete="name" required>
-            </label>
-            <label class="quick-order-field">Телефон
-              <input type="tel" name="phone" autocomplete="tel" required>
-            </label>
-            <label class="quick-order-field">Интересующий продукт
-              <select name="product" required>
-                <option value="Ионизатор воды AkvaLife Premium">Ионизатор воды AkvaLife Premium</option>
-                <option value="Ионизатор воды AkvaLife Mini">Ионизатор воды AkvaLife Mini</option>
-                <option value="Ионизатор воды AkvaLife Mini Serebro">Ионизатор воды AkvaLife Mini Serebro</option>
-                <option value="Генератор водородной воды AkvaLife Premium">Генератор водородной воды AkvaLife Premium</option>
-                <option value="Генератор водородной воды AkvaLife Lite">Генератор водородной воды AkvaLife Lite</option>
-                <option value="Увлажнитель воздуха AkvaLife">Увлажнитель воздуха AkvaLife</option>
-                <option value="Пищевые добавки AkvaLife">Пищевые добавки AkvaLife</option>
-                <option value="Нейростимуляторы">Нейростимуляторы</option>
-                <option value="Нужна консультация">Нужна консультация</option>
-              </select>
-            </label>
-            <button class="btn btn-primary quick-order-submit" type="submit">Отправить заявку</button>
-            <p class="quick-order-policy">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
-          </form>
-
-          <p class="quick-order-success" data-quick-order-success tabindex="-1" hidden>Заявка подготовлена. Подключите обработчик формы в Bitrix или CRM.</p>
-        </div>
-      </div>
-
-    </main>
-
-    <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <a class="brand" href="#top" aria-label="AkvaLife">
-            <span class="brand-mark">AkvaLife</span>
+    <!-- Social modal -->
+    <div class="social-modal" data-social-modal aria-hidden="true" hidden>
+      <div class="social-modal__backdrop" data-social-modal-backdrop></div>
+      <div class="social-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="social-modal-title" aria-describedby="social-modal-description" tabindex="-1">
+        <button class="social-modal__close" type="button" data-social-modal-close aria-label="Закрыть окно соцсетей">×</button>
+        <p class="social-modal__eyebrow">AkvaLife online</p>
+        <h2 id="social-modal-title">Соцсети и каналы AkvaLife</h2>
+        <p id="social-modal-description" class="social-modal__description">Следите за новостями, обзорами и полезными материалами AkvaLife в удобной для вас сети.</p>
+        <div class="social-modal__grid" aria-label="Ссылки на соцсети AkvaLife">
+          <a class="social-modal__item" href="https://t.me/akvalifewater" target="_blank" rel="noopener noreferrer" aria-label="Открыть Telegram AkvaLife">
+            <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/tg.webp" alt="" loading="lazy"></span>
+            <span class="social-modal__text"><strong>Telegram</strong><small>t.me/akvalifewater</small></span>
           </a>
-          <p>Пейте правильную воду!</p>
+          <a class="social-modal__item" href="https://max.ru/id5040143861_biz" target="_blank" rel="noopener noreferrer" aria-label="Открыть MAX AkvaLife">
+            <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/max.webp" alt="" loading="lazy"></span>
+            <span class="social-modal__text"><strong>MAX</strong><small>max.ru/id5040143861_biz</small></span>
+          </a>
+          <a class="social-modal__item" href="https://dzen.ru/akvalifewater" target="_blank" rel="noopener noreferrer" aria-label="Открыть Дзен AkvaLife">
+            <span class="social-modal__icon"><img src="assets/images/icon/dzen.webp" alt="Дзен" width="30" height="30" decoding="async"></span>
+            <span class="social-modal__text"><strong>Дзен</strong><small>dzen.ru/akvalifewater</small></span>
+          </a>
+          <a class="social-modal__item" href="https://vk.com/akvalifeclub" target="_blank" rel="noopener noreferrer" aria-label="Открыть VK AkvaLife">
+            <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/vk.webp" alt="" loading="lazy"></span>
+            <span class="social-modal__text"><strong>VK</strong><small>vk.com/akvalifeclub</small></span>
+          </a>
+          <a class="social-modal__item" href="https://youtube.com/@akvalife_club" target="_blank" rel="noopener noreferrer" aria-label="Открыть YouTube AkvaLife">
+            <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/youtube.webp" alt="" loading="lazy"></span>
+            <span class="social-modal__text"><strong>YouTube</strong><small>@akvalife_club</small></span>
+          </a>
+          <a class="social-modal__item" href="https://rutube.ru/channel/39482054/" target="_blank" rel="noopener noreferrer" aria-label="Открыть Rutube AkvaLife">
+            <span class="social-modal__icon" aria-hidden="true"><img src="assets/images/icon/rutube.webp" alt="" loading="lazy"></span>
+            <span class="social-modal__text"><strong>Rutube</strong><small>rutube.ru/channel/39482054</small></span>
+          </a>
         </div>
-        <nav class="footer-nav" aria-label="Навигация в подвале">
+      </div>
+    </div>
+
+    <!-- Quick order FAB -->
+    <button class="quick-order-fab" type="button" data-quick-order-open aria-label="Открыть форму быстрого заказа">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <path d="M7.5 4.5h9a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-11a2 2 0 0 1 2-2Z"/>
+        <path d="M9 8.5h6M9 12h6M9 15.5h3.5"/>
+      </svg>
+      <span>Быстрый заказ</span>
+    </button>
+
+    <!-- Quick order modal -->
+    <div class="quick-order-modal" data-quick-order-modal aria-hidden="true">
+      <div class="quick-order-backdrop" data-quick-order-backdrop></div>
+      <div class="quick-order-dialog" data-quick-order-dialog role="dialog" aria-modal="true" aria-labelledby="quick-order-title" tabindex="-1">
+        <button class="quick-order-close" type="button" data-quick-order-close aria-label="Закрыть форму быстрого заказа">×</button>
+        <h3 id="quick-order-title">Быстрый заказ</h3>
+        <p class="quick-order-subtitle">Оставьте контакт — специалист AkvaLife поможет подобрать продукт и ответит на вопросы.</p>
+        <form class="quick-order-form" data-quick-order-form>
+          <label class="quick-order-field">Имя
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label class="quick-order-field">Телефон
+            <input type="tel" name="phone" autocomplete="tel" required />
+          </label>
+          <label class="quick-order-field">Интересующий продукт
+            <select name="product" required>
+              <option value="Ионизатор воды AkvaLife Premium">Ионизатор воды AkvaLife Premium</option>
+              <option value="Ионизатор воды AkvaLife Mini">Ионизатор воды AkvaLife Mini</option>
+              <option value="Ионизатор воды AkvaLife Mini Serebro">Ионизатор воды AkvaLife Mini Serebro</option>
+              <option value="Генератор водородной воды AkvaLife Premium">Генератор водородной воды AkvaLife Premium</option>
+              <option value="Генератор водородной воды AkvaLife Lite">Генератор водородной воды AkvaLife Lite</option>
+              <option value="Увлажнитель воздуха AkvaLife">Увлажнитель воздуха AkvaLife</option>
+              <option value="Пищевые добавки AkvaLife">Пищевые добавки AkvaLife</option>
+              <option value="Нейростимуляторы">Нейростимуляторы</option>
+              <option value="Нужна консультация">Нужна консультация</option>
+            </select>
+          </label>
+          <button class="quick-order-submit ds-btn ds-btn--primary btn btn-primary" type="submit">Отправить заявку</button>
+          <p class="quick-order-policy">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        </form>
+        <p class="quick-order-success" data-quick-order-success tabindex="-1" hidden>Заявка подготовлена. Подключите обработчик формы в Bitrix или CRM.</p>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- ================================================================
+       FOOTER
+       ================================================================ -->
+  <footer class="ds-footer site-footer">
+    <div class="ds-container">
+      <div class="ds-footer__grid footer-grid">
+        <div>
+          <a class="ds-footer__brand brand" href="#top" aria-label="AkvaLife — на главную">AkvaLife</a>
+          <p class="ds-footer__tagline">Пейте правильную воду!</p>
+        </div>
+        <nav class="ds-footer__nav footer-nav" aria-label="Навигация в подвале">
           <a href="#hero">Начало</a>
           <a href="#ecosystem">Экосистема</a>
           <a href="#catalog">Каталог</a>
-
           <a href="#why">Почему AkvaLife</a>
           <a href="#reviews">Отзывы</a>
         </nav>
-        <p class="footer-note">Информация на странице носит справочный характер и не заменяет консультацию врача. Перед применением проконсультируйтесь со специалистом.</p>
+        <p class="ds-footer__note footer-note">Информация на странице носит справочный характер и не заменяет консультацию врача. Перед применением проконсультируйтесь со специалистом.</p>
       </div>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
+  <!-- Scripts (order preserved) -->
   <script src="data/products.js"></script>
   <script src="js/reveal.js"></script>
   <script src="js/carousel.js"></script>
@@ -551,5 +616,18 @@
   <script src="js/main.js"></script>
   <script src="js/quick-order.js"></script>
   <script src="js/premium.js"></script>
+
+  <!-- Scroll progress bar wiring -->
+  <script>
+    (function(){
+      var bar = document.getElementById('ds-progress');
+      if(!bar) return;
+      function update(){
+        var s = window.scrollY, t = document.documentElement.scrollHeight - window.innerHeight;
+        bar.style.width = t > 0 ? Math.min(100, s/t*100) + '%' : '0%';
+      }
+      window.addEventListener('scroll', update, {passive:true});
+    })();
+  </script>
 </body>
 </html>
