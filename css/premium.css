@@ -1,0 +1,443 @@
+/* ============================================================
+   PREMIUM LAYER — AkvaLife
+   Подключается последним. Не трогает существующую разметку.
+   ============================================================ */
+
+/* ── 1. РАСШИРЕННЫЕ ТОКЕНЫ ── */
+:root {
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-ui:      'Inter', -apple-system, sans-serif;
+
+  --gold:         #c9a96e;
+  --gold-light:   #e8d5a3;
+  --gold-dim:     rgba(201,169,110,.18);
+  --gold-glow:    rgba(201,169,110,.32);
+
+  --ink:          #0e0e0f;
+  --ink-soft:     #1a1a1c;
+  --surface-0:    rgba(255,255,255,.03);
+  --surface-1:    rgba(255,255,255,.62);
+  --surface-2:    rgba(255,255,255,.84);
+
+  --ease-spring:  cubic-bezier(.34,1.56,.64,1);
+  --ease-expo:    cubic-bezier(.16,1,.3,1);
+  --ease-silk:    cubic-bezier(.22,1,.36,1);
+
+  --duration-fast:   180ms;
+  --duration-base:   380ms;
+  --duration-slow:   680ms;
+  --duration-epic:   1200ms;
+}
+
+/* ── 2. БАЗОВАЯ ТИПОГРАФИКА ── */
+body {
+  font-family: var(--font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Display-шрифт на заголовках */
+h1, h2, h3,
+.hero-title,
+.section-head h2,
+.ecosystem-slide h3,
+.adv-card h3,
+.cta-panel h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: -.02em;
+}
+
+/* Hero title — особый стиль */
+.hero-title {
+  font-size: clamp(52px, 7vw, 108px);
+  line-height: .88;
+  letter-spacing: -.04em;
+  font-style: italic;
+}
+
+.hero-title__line--accent {
+  font-style: italic;
+  background: linear-gradient(100deg, #8a9bb0 0%, #b8a882 38%, var(--gold) 58%, #c4b48e 78%, #8a9bb0 100%);
+  background-size: 240% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldFlow 7s ease-in-out infinite;
+}
+@keyframes goldFlow {
+  0%,100% { background-position: 0% 50% }
+  50%      { background-position: 100% 50% }
+}
+
+/* Секционные заголовки */
+.section-head h2,
+.ecosystem-slide h3 {
+  font-size: clamp(36px, 4.5vw, 72px);
+  line-height: .92;
+  letter-spacing: -.03em;
+}
+
+/* ── 3. SCROLL PROGRESS BAR ── */
+.pm-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold), #e8d5a3, var(--gold));
+  z-index: 9999;
+  transition: width 80ms linear;
+  pointer-events: none;
+}
+
+/* ── 4. КАСТОМНЫЙ КУРСОР ── */
+.pm-cursor-dot,
+.pm-cursor-ring {
+  position: fixed;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  will-change: transform;
+  transition: opacity var(--duration-base) ease;
+}
+.pm-cursor-dot {
+  width: 6px; height: 6px;
+  background: var(--gold);
+  margin: -3px 0 0 -3px;
+  top: 0; left: 0;
+}
+.pm-cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(201,169,110,.55);
+  margin: -18px 0 0 -18px;
+  top: 0; left: 0;
+  transition: width var(--duration-base) var(--ease-expo),
+              height var(--duration-base) var(--ease-expo),
+              margin var(--duration-base) var(--ease-expo),
+              border-color var(--duration-base) ease,
+              opacity var(--duration-base) ease;
+}
+.pm-cursor-ring.is-hover {
+  width: 56px; height: 56px;
+  margin: -28px 0 0 -28px;
+  border-color: var(--gold);
+  background: var(--gold-dim);
+}
+.pm-cursor-ring.is-click {
+  width: 24px; height: 24px;
+  margin: -12px 0 0 -12px;
+  background: var(--gold-glow);
+}
+@media (hover: none) {
+  .pm-cursor-dot, .pm-cursor-ring { display: none; }
+}
+
+/* ── 5. HERO UPGRADES ── */
+
+/* Canvas частицы */
+.pm-hero-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: .7;
+}
+
+/* Cinematic overlay на видео */
+.hero-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 30% 50%, rgba(201,169,110,.08), transparent 55%),
+    linear-gradient(180deg, rgba(246,245,242,.15) 0%, transparent 40%, rgba(246,245,242,.55) 100%);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+}
+.hero-media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 48px 120px rgba(14,14,15,.18), 0 0 0 1px rgba(201,169,110,.14);
+}
+
+/* Hero статы — premium карточки */
+.hero-stat {
+  position: relative;
+  overflow: hidden;
+  transition: transform var(--duration-base) var(--ease-spring),
+              box-shadow var(--duration-base) ease;
+}
+.hero-stat::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,.9) 0%, rgba(244,240,230,.6) 100%);
+  border-radius: inherit;
+  z-index: 0;
+}
+.hero-stat b, .hero-stat span { position: relative; z-index: 1; }
+.hero-stat b {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 2.8vw, 42px);
+  font-weight: 600;
+  font-style: normal;
+  color: var(--ink);
+  letter-spacing: -.03em;
+  line-height: 1;
+}
+.hero-stat span {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #6a6760;
+  margin-top: 3px;
+  display: block;
+}
+.hero-stat:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 60px rgba(14,14,15,.1), 0 0 0 1px rgba(201,169,110,.22);
+}
+
+/* Hero категории — более premium */
+.hero-category-row span {
+  background: rgba(255,255,255,.72);
+  border: 1px solid rgba(201,169,110,.22);
+  backdrop-filter: blur(18px);
+  transition: all var(--duration-base) var(--ease-silk);
+}
+.hero-category-row span:hover {
+  background: rgba(255,255,255,.92);
+  border-color: rgba(201,169,110,.55);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(201,169,110,.14);
+}
+
+/* ── 6. KICKER — АНИМИРОВАННАЯ ТОЧКА ── */
+.kicker::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 0 0 var(--gold-glow);
+  animation: kickerPulse 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes kickerPulse {
+  0%,100% { box-shadow: 0 0 0 0 var(--gold-glow) }
+  50%     { box-shadow: 0 0 0 5px transparent }
+}
+
+/* ── 7. КНОПКИ — MAGNETIC HOVER ── */
+.btn {
+  will-change: transform;
+  transition:
+    transform var(--duration-base) var(--ease-spring),
+    box-shadow var(--duration-base) ease,
+    background var(--duration-base) ease,
+    border-color var(--duration-base) ease;
+}
+.btn-primary {
+  background: linear-gradient(135deg, #1a1a1c 0%, #2c2c2e 100%);
+  box-shadow: 0 18px 48px rgba(14,14,15,.28), inset 0 1px 0 rgba(255,255,255,.08);
+}
+.btn-primary:hover {
+  box-shadow: 0 28px 64px rgba(14,14,15,.32), 0 0 0 1px rgba(201,169,110,.35), inset 0 1px 0 rgba(255,255,255,.1);
+}
+.btn-secondary {
+  border-color: rgba(201,169,110,.28);
+}
+.btn-secondary:hover {
+  border-color: rgba(201,169,110,.6);
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 18px 48px rgba(201,169,110,.12), 0 0 0 1px rgba(201,169,110,.2);
+}
+
+/* Shimmer на primary кнопке */
+.btn-primary::after {
+  background: linear-gradient(110deg, transparent, rgba(255,255,255,.18), transparent);
+}
+
+/* ── 8. КАРТОЧКИ — STAGGER + DEPTH ── */
+.adv-card, .product-card, .mode-card, .supplement-card,
+.neuro-card, .air-card, .review-card, .ecosystem-slide {
+  transition:
+    transform var(--duration-slow) var(--ease-expo),
+    box-shadow var(--duration-slow) ease,
+    border-color var(--duration-base) ease;
+}
+.adv-card:hover, .product-card:hover {
+  transform: translateY(-8px) scale(1.008);
+  box-shadow: 0 40px 100px rgba(14,14,15,.14), 0 0 0 1px rgba(201,169,110,.18), 0 0 48px rgba(201,169,110,.1);
+  border-color: rgba(201,169,110,.22);
+}
+
+/* Иконки на карточках преимуществ */
+.adv-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px; height: 52px;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255,255,255,.95), rgba(241,236,224,.82));
+  border: 1px solid rgba(201,169,110,.2);
+  box-shadow: 0 8px 24px rgba(201,169,110,.1), inset 0 1px 0 rgba(255,255,255,.9);
+  color: var(--gold);
+  transition: all var(--duration-base) var(--ease-spring);
+}
+.adv-card:hover .adv-icon {
+  background: linear-gradient(145deg, #fff, rgba(230,218,194,.9));
+  border-color: rgba(201,169,110,.4);
+  box-shadow: 0 12px 32px rgba(201,169,110,.2), inset 0 1px 0 #fff;
+  transform: scale(1.08) rotate(-3deg);
+}
+.adv-icon svg { width: 22px; height: 22px; stroke: var(--gold); stroke-width: 1.6; fill: none; }
+
+/* ── 9. STAGGER REVEAL ── */
+.pm-stagger > * {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity var(--duration-slow) ease, transform var(--duration-slow) var(--ease-expo);
+}
+.pm-stagger.is-visible > * { opacity: 1; transform: translateY(0); }
+.pm-stagger.is-visible > *:nth-child(1)  { transition-delay: 0ms }
+.pm-stagger.is-visible > *:nth-child(2)  { transition-delay: 80ms }
+.pm-stagger.is-visible > *:nth-child(3)  { transition-delay: 160ms }
+.pm-stagger.is-visible > *:nth-child(4)  { transition-delay: 240ms }
+.pm-stagger.is-visible > *:nth-child(5)  { transition-delay: 320ms }
+.pm-stagger.is-visible > *:nth-child(6)  { transition-delay: 400ms }
+
+/* ── 10. HERO — WORD REVEAL ── */
+.pm-word { display: inline-block; overflow: hidden; vertical-align: bottom; }
+.pm-word-inner {
+  display: inline-block;
+  transform: translateY(110%);
+  transition: transform var(--duration-epic) var(--ease-expo);
+}
+.pm-words-ready .pm-word-inner { transform: translateY(0); }
+.pm-words-ready .pm-word:nth-child(1) .pm-word-inner { transition-delay: 100ms }
+.pm-words-ready .pm-word:nth-child(2) .pm-word-inner { transition-delay: 200ms }
+.pm-words-ready .pm-word:nth-child(3) .pm-word-inner { transition-delay: 300ms }
+.pm-words-ready .pm-word:nth-child(4) .pm-word-inner { transition-delay: 400ms }
+.pm-words-ready .pm-word:nth-child(5) .pm-word-inner { transition-delay: 500ms }
+.pm-words-ready .pm-word:nth-child(6) .pm-word-inner { transition-delay: 600ms }
+.pm-words-ready .pm-word:nth-child(7) .pm-word-inner { transition-delay: 700ms }
+.pm-words-ready .pm-word:nth-child(8) .pm-word-inner { transition-delay: 800ms }
+
+/* ── 11. PARALLAX HERO ── */
+.hero-media { transition: transform .1s linear; }
+
+/* ── 12. ADVANTAGES RAIL — GOLD LINE ── */
+.advantages-rail {
+  display: flex;
+  gap: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(201,169,110,.22);
+  background: rgba(255,255,255,.62);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+  margin-bottom: 36px;
+  width: fit-content;
+}
+.advantages-rail span {
+  padding: 10px 24px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: #6a6760;
+  border-right: 1px solid rgba(201,169,110,.15);
+  position: relative;
+  cursor: default;
+  transition: color var(--duration-base) ease, background var(--duration-base) ease;
+}
+.advantages-rail span:last-child { border-right: 0; }
+.advantages-rail span:hover {
+  color: var(--ink);
+  background: rgba(201,169,110,.1);
+}
+
+/* ── 13. HEADER — CHAMPAGNE АКЦЕНТ ── */
+.site-header {
+  border-color: rgba(201,169,110,.14);
+  transition: all var(--duration-base) ease;
+}
+.site-header.is-scrolled {
+  background: rgba(246,245,242,.88);
+  border-color: rgba(201,169,110,.22);
+  box-shadow: 0 8px 40px rgba(14,14,15,.1), 0 0 0 1px rgba(201,169,110,.1);
+}
+
+/* ── 14. FOOTER — GOLD ACCENT ── */
+.site-footer .brand-mark {
+  background: linear-gradient(90deg, #c9a96e, #e8d5a3, #c9a96e);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldFlow 6s ease-in-out infinite;
+}
+
+/* ── 15. QUICK ORDER FAB — PREMIUM ── */
+.quick-order-fab {
+  background: linear-gradient(135deg, #1a1a1c, #2c2c2e);
+  border: 1px solid rgba(201,169,110,.28);
+  box-shadow: 0 18px 48px rgba(14,14,15,.28), 0 0 0 1px rgba(201,169,110,.1);
+  transition: all var(--duration-base) var(--ease-spring);
+}
+.quick-order-fab:hover {
+  transform: translateY(-3px) scale(1.04);
+  box-shadow: 0 28px 64px rgba(14,14,15,.32), 0 0 0 1px rgba(201,169,110,.4), 0 0 32px rgba(201,169,110,.16);
+  border-color: rgba(201,169,110,.5);
+}
+
+/* ── 16. SECTION DIVIDERS — SUBTLE GOLD ── */
+.section::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: min(320px, 60%);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(201,169,110,.3), transparent);
+}
+
+/* ── 17. SELECTION COLOR ── */
+::selection {
+  background: rgba(201,169,110,.28);
+  color: var(--ink);
+}
+
+/* ── 18. SCROLLBAR PREMIUM ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f0efeb; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--gold), #a8895a);
+  border-radius: 999px;
+}
+* { scrollbar-width: thin; scrollbar-color: var(--gold) #f0efeb; }
+
+/* ── 19. REDUCED MOTION ── */
+@media (prefers-reduced-motion: reduce) {
+  .pm-word-inner { transform: none !important; transition: none !important; }
+  .pm-cursor-dot, .pm-cursor-ring { display: none; }
+  .pm-hero-canvas { display: none; }
+  .hero-stat, .adv-card, .product-card, .btn { transition: none; }
+  @keyframes goldFlow { 0%,100% { background-position: 0% 50% } }
+  @keyframes kickerPulse { 0%,100% { box-shadow: none } }
+}
+
+/* ── 20. МОБИЛЬНАЯ АДАПТАЦИЯ ── */
+@media (max-width: 768px) {
+  .pm-cursor-dot, .pm-cursor-ring { display: none; }
+  .pm-hero-canvas { opacity: .4; }
+  .hero-title { font-size: clamp(40px, 10vw, 68px); }
+  .section::before { display: none; }
+  .advantages-rail { display: none; }
+}
