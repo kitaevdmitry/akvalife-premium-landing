@@ -1,0 +1,577 @@
+/* Mobile architecture layer: keep all future mobile-specific overrides here. */
+
+/* Desktop defaults for utilities */
+.desktop-only { display: initial; }
+.mobile-only { display: none !important; }
+.akvalife-home .hero-mobile-visual { display: none; }
+
+.akvalife-home .ecosystem .mobile-accordion-toggle {
+  display: block;
+  width: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  font: inherit;
+  font-weight: 700;
+  cursor: default;
+  pointer-events: none;
+}
+
+.akvalife-home .ecosystem .mobile-accordion-arrow {
+  display: none;
+}
+
+/* Mobile base */
+@media (max-width: 768px) {
+  html,
+  body {
+    overflow-x: hidden;
+  }
+
+  .desktop-only {
+    display: none !important;
+  }
+
+  .mobile-only {
+    display: initial !important;
+  }
+
+  img,
+  picture,
+  video,
+  canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .akvalife-home * {
+    box-sizing: border-box;
+  }
+
+  .akvalife-home,
+  .akvalife-home .page-shell,
+  .akvalife-home .container,
+  .akvalife-home .section {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .akvalife-home .hero-mobile-visual {
+    display: block;
+    width: min(100%, 420px);
+    margin: 22px auto 24px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .akvalife-home .hero-mobile-visual img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 24px 42px rgba(18, 18, 18, 0.14));
+  }
+}
+
+/* Mobile hero */
+@media (max-width: 768px) {
+  .akvalife-home .hero-visual,
+  .akvalife-home .hero-main-product,
+  .akvalife-home .hero-main-product img { max-width: 100%; }
+
+  .akvalife-home .hero-visual,
+  .akvalife-home .category-pills,
+  .akvalife-home .hero-product-strip,
+  .akvalife-home .hero-tags,
+  .akvalife-home .hero-chips,
+  .akvalife-home .hero-category-strip { display: none !important; }
+
+  .akvalife-home .trust-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 100%;
+  }
+
+  .akvalife-home .trust-row div { padding: 12px 10px; border-radius: 16px; }
+  .akvalife-home .trust-row b { font-size: 18px; line-height: 1.1; }
+  .akvalife-home .trust-row span { font-size: 12px; line-height: 1.3; }
+
+  .akvalife-home .hero-stat-group {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .akvalife-home .hero-stat {
+    min-width: 0;
+    width: 100%;
+    padding: 12px 10px;
+    overflow-wrap: anywhere;
+  }
+
+  .akvalife-home .hero-stat b {
+    font-size: clamp(18px, 5.6vw, 22px);
+    line-height: 1.05;
+  }
+
+  .akvalife-home .hero-stat span {
+    font-size: 12px;
+    line-height: 1.25;
+  }
+}
+
+/* Mobile ecosystem */
+@media (max-width: 768px) {
+  .akvalife-home .ecosystem,
+  .akvalife-home .ecosystem .container,
+  .akvalife-home .ecosystem-shell,
+  .akvalife-home .ecosystem-track,
+  .akvalife-home .ecosystem-slide {
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .akvalife-home .ecosystem-shell { overflow: visible; }
+  .akvalife-home .ecosystem-viewport { overflow: hidden; touch-action: pan-y; }
+  .akvalife-home .ecosystem-track { will-change: transform; align-items: flex-start; }
+  .akvalife-home .ecosystem-slide { overflow: visible; }
+
+  .akvalife-home .mobile-accordion-card { position: relative; }
+
+  .akvalife-home .mobile-accordion-toggle {
+    display: flex;
+    width: 100%;
+    border: 0;
+    background: transparent;
+    padding: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font: inherit;
+    font-weight: 700;
+    color: var(--color-graphite, #171717);
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .akvalife-home .mobile-accordion-arrow {
+    width: 28px;
+    height: 28px;
+    border: 1px solid rgba(20, 20, 20, 0.14);
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    font-size: 16px;
+    line-height: 1;
+    color: rgba(20, 20, 20, 0.72);
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+
+
+  .akvalife-home .mobile-accordion-arrow::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    transform: rotate(45deg) translateY(-1px);
+    display: block;
+  }
+
+  .akvalife-home .mobile-accordion-card.is-open .mobile-accordion-arrow {
+    transform: rotate(180deg);
+    border-color: rgba(185, 158, 108, 0.55);
+  }
+
+  .akvalife-home .mobile-accordion-card > b { display: none; }
+  .akvalife-home .mobile-accordion-content { display: none; }
+  .akvalife-home .mobile-accordion-card.is-open .mobile-accordion-content {
+    display: block;
+    margin-top: 12px;
+  }
+}
+
+/* Mobile catalog */
+@media (max-width: 768px) {
+  .akvalife-home .catalog-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 8px;
+    padding: 4px 2px 12px;
+    scrollbar-width: none;
+  }
+
+  .akvalife-home .catalog-tabs::-webkit-scrollbar { display: none; }
+
+  .akvalife-home .catalog-tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    padding: 9px 14px;
+    font-size: 13px;
+  }
+
+  .akvalife-home .catalog-stage,
+  .akvalife-home .catalog-carousel-shell,
+  .akvalife-home .products-carousel-shell,
+  .akvalife-home .catalog-frame,
+  .akvalife-home .carousel-shell,
+  .akvalife-home .catalog-wrap {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+
+  .akvalife-home .carousel-viewport { padding: 8px 0 28px 14px; }
+  .akvalife-home .carousel-viewport::before,
+  .akvalife-home .carousel-viewport::after { display: none; }
+  .akvalife-home .carousel-track { gap: 12px; }
+
+  .akvalife-home .product-card,
+  .akvalife-home .catalog-card {
+    flex: 0 0 72%;
+    min-height: auto;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid rgba(20, 20, 20, 0.08);
+    box-shadow: 0 18px 44px rgba(20, 20, 20, 0.08);
+  }
+
+  .akvalife-home .product-media { height: 200px; padding: 14px 14px 0; }
+
+  .akvalife-home .catalog-section .carousel-arrow {
+    top: 108px;
+    transform: none;
+  }
+
+  .akvalife-home .catalog-section .carousel-prev { left: 6px; }
+  .akvalife-home .catalog-section .carousel-next { right: 6px; }
+}
+
+/* Mobile advantages */
+@media (max-width: 768px) {
+  .akvalife-home .advantages-rail,
+  .akvalife-home .why-rail,
+  .akvalife-home .trust-rail { display: none !important; }
+}
+
+/* Mobile reviews */
+@media (max-width: 768px) {
+  .akvalife-home .review-head { text-align: center; }
+  .akvalife-home .review-head h2 { font-size: clamp(28px, 8.5vw, 36px); line-height: 1.06; }
+  .akvalife-home .review-head p {
+    margin: 10px auto 0;
+    max-width: 36ch;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+}
+
+/* Mobile footer */
+@media (max-width: 768px) {
+  .akvalife-home .site-footer .container { padding-left: 16px; padding-right: 16px; }
+  .akvalife-home .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    text-align: left;
+  }
+  .akvalife-home .footer-nav { display: grid; gap: 10px; }
+  .akvalife-home .footer-note { line-height: 1.45; }
+}
+
+@media (max-width: 480px) {
+  .akvalife-home,
+  .akvalife-home .page-shell,
+  .akvalife-home .container,
+  .akvalife-home .section {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .akvalife-home .product-card { flex-basis: 79%; }
+}
+
+@media (max-width: 390px) {
+  .akvalife-home { overflow-x: clip; }
+  .akvalife-home .product-card { flex-basis: 82%; }
+}
+
+@media (max-width: 768px) {
+  .akvalife-home .rutube-video-modal { padding: 14px; }
+  .akvalife-home .rutube-video-modal__dialog { width: calc(100vw - 28px); border-radius: 24px; }
+  .akvalife-home .rutube-video-modal__head { padding: 24px 22px 16px; }
+  .akvalife-home .rutube-video-modal__head h2 { font-size: 24px; padding-right: 42px; }
+  .akvalife-home .rutube-video-modal__close { top: 14px; right: 14px; }
+}
+
+/* Mobile reviews carousels */
+@media (max-width: 768px) {
+  .akvalife-home .reviews-panel { overflow: hidden; }
+  .akvalife-home .reviews-special-panel { width: 100%; }
+  .akvalife-home .doctor-card {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 18px;
+    border-radius: 26px;
+  }
+  .akvalife-home .doctor-photo {
+    aspect-ratio: 1 / 1;
+    border-radius: 22px;
+    max-height: 320px;
+  }
+  .akvalife-home .doctor-name { font-size: clamp(24px, 7vw, 32px); }
+  .akvalife-home .doctor-specialty { font-size: 16px; }
+  .akvalife-home .doctor-text { font-size: 15px; line-height: 1.55; }
+  .akvalife-home .doctors-carousel__track,
+  .akvalife-home .clinics-carousel__track { gap: 12px; }
+  .akvalife-home .clinic-card {
+    flex-basis: calc((100% - (12px * (var(--reviews-per-view) - 1))) / var(--reviews-per-view));
+    min-height: 154px;
+    border-radius: 22px;
+    padding: 18px 12px;
+  }
+  .akvalife-home .clinic-logo {
+    width: 78px;
+    height: 78px;
+    border-radius: 22px;
+    font-size: 20px;
+  }
+  .akvalife-home .clinics-title { text-align: left; font-size: 24px; }
+  .akvalife-home .doctors-carousel__controls,
+  .akvalife-home .clinics-carousel__controls { margin-top: 14px; }
+  .akvalife-home .reviews-carousel-arrow { width: 42px; height: 42px; }
+}
+
+/* Mobile clinics: keep real logos on one fixed, transparent row */
+@media (max-width: 768px) {
+  .akvalife-home .clinic-card {
+    display: grid;
+    grid-template-rows: 84px minmax(38px, auto);
+    align-items: start;
+    justify-items: center;
+    height: 164px;
+    min-height: 164px;
+    max-height: 164px;
+    gap: 12px;
+    overflow: hidden;
+  }
+  .akvalife-home .clinic-logo-area {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 84px;
+    min-height: 84px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    overflow: visible;
+  }
+  .akvalife-home .clinic-logo {
+    position: static;
+    display: block;
+    max-width: 82%;
+    max-height: 76px;
+    width: auto;
+    height: auto;
+    margin: 0 auto;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    object-fit: contain;
+    font-size: initial;
+  }
+  .akvalife-home .clinic-logo-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: min(100%, 124px);
+    height: 76px;
+    padding: 10px;
+    border-radius: 22px;
+    text-align: center;
+    background: radial-gradient(circle at 28% 20%, rgba(255,255,255,.86), transparent 38%), linear-gradient(145deg, rgba(255,252,245,.98), rgba(232,216,180,.86));
+    box-shadow: none;
+  }
+  .akvalife-home .clinic-name {
+    align-self: start;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    margin: 0;
+    max-width: 100%;
+    min-height: 38px;
+    text-align: center;
+  }
+}
+@media (max-width: 420px) {
+  .akvalife-home .clinic-card {
+    height: 158px;
+    min-height: 158px;
+    max-height: 158px;
+  }
+}
+
+/* Targeted mobile clinics/logo sizing after global mobile overrides */
+@media (max-width: 1020px) {
+  .akvalife-home .clinic-card {
+    height: 204px;
+    min-height: 204px;
+    max-height: 204px;
+    grid-template-rows: 112px minmax(38px, auto) minmax(18px, auto);
+  }
+  .akvalife-home .clinic-logo-area {
+    height: 112px;
+    min-height: 112px;
+  }
+  .akvalife-home .clinic-logo {
+    max-width: 90%;
+    max-height: 102px;
+  }
+}
+@media (max-width: 768px) {
+  .akvalife-home .clinic-card {
+    height: 190px;
+    min-height: 190px;
+    max-height: 190px;
+    grid-template-rows: 96px minmax(36px, auto) minmax(18px, auto);
+  }
+  .akvalife-home .clinic-logo-area {
+    height: 96px;
+    min-height: 96px;
+  }
+  .akvalife-home .clinic-logo {
+    max-height: 88px;
+  }
+  .akvalife-home .clinic-logo-placeholder {
+    height: 88px;
+    width: min(100%, 148px);
+  }
+}
+@media (max-width: 420px) {
+  .akvalife-home .clinic-card {
+    height: 184px;
+    min-height: 184px;
+    max-height: 184px;
+  }
+}
+
+/* Mobile header menu and ecosystem/catalog controls */
+.akvalife-home .mobile-menu-toggle,
+.akvalife-home .mobile-header-menu { display: none; }
+
+@media (max-width: 768px) {
+  .akvalife-home .site-header { position: fixed; }
+
+  .akvalife-home .mobile-menu-toggle {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    border: 1px solid rgba(28, 28, 30, 0.1);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 12px 28px rgba(28,28,30,.08);
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .akvalife-home .mobile-menu-toggle span {
+    display: block;
+    width: 16px;
+    height: 2px;
+    margin: 0 auto;
+    border-radius: 999px;
+    background: #1f1f1f;
+    transition: transform .24s ease, opacity .24s ease;
+  }
+
+  .akvalife-home .mobile-menu-toggle.is-open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+  .akvalife-home .mobile-menu-toggle.is-open span:nth-child(2) { opacity: 0; }
+  .akvalife-home .mobile-menu-toggle.is-open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+  .akvalife-home .mobile-header-menu {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(-6px);
+    display: grid;
+    width: min(300px, calc(100vw - 32px));
+    gap: 4px;
+    padding: 10px;
+    border: 1px solid rgba(28,28,30,.1);
+    border-radius: 22px;
+    background: rgba(250, 249, 246, 0.96);
+    box-shadow: 0 24px 70px rgba(28,28,30,.16);
+    backdrop-filter: blur(18px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease;
+  }
+
+  .akvalife-home .mobile-header-menu.is-open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  .akvalife-home .mobile-header-menu a {
+    padding: 12px 14px;
+    border-radius: 16px;
+    color: #242424;
+    font-weight: 800;
+    text-align: center;
+  }
+
+  .akvalife-home .mobile-header-menu a:hover,
+  .akvalife-home .mobile-header-menu a:focus-visible { background: rgba(201,178,124,.14); }
+
+  .akvalife-home .ecosystem-prev,
+  .akvalife-home .ecosystem-next {
+    display: grid !important;
+    width: 42px;
+    height: 42px;
+    background: rgba(255,255,255,.88);
+    border-color: rgba(201,178,124,.34);
+    box-shadow: 0 14px 34px rgba(28,28,30,.12);
+  }
+
+  .akvalife-home .mobile-accordion-content {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    margin-top: 0;
+    transition: max-height .34s ease, opacity .24s ease, margin-top .24s ease;
+  }
+
+  .akvalife-home .mobile-accordion-card.is-open .mobile-accordion-content {
+    max-height: 720px;
+    opacity: 1;
+    margin-top: 12px;
+  }
+
+  .akvalife-home .carousel-viewport { touch-action: pan-y; }
+}

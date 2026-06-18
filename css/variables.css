@@ -1,0 +1,7 @@
+:root{
+  --bg:#f6f5f2;--paper:#fff;--paper-soft:#faf9f6;--text:#151515;--muted:#686868;--line:rgba(24,24,24,.1);
+  --graphite:#1c1c1e;--champagne:#c9b27c;--metal:#b8b8b2;--shadow:0 28px 90px rgba(28,28,30,.1);
+  --radius-lg:42px;--radius-md:28px;--radius-sm:18px;--container:1320px;
+  --alkaline:#4e6f8f;--acidic:#b9796d;--hydrogen:#8fa3a6;--silver:#a7a8ad;
+  --ease:cubic-bezier(.22,1,.36,1);
+}

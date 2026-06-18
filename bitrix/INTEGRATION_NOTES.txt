@@ -1,0 +1,126 @@
+Интеграция лендинга в Bitrix
+============================
+
+Практичный вариант внедрения:
+
+1. Загрузить папки проекта в шаблон сайта, например:
+   /local/templates/akvalife/assets/landing/
+
+2. Подключить CSS в header.php или на конкретной странице:
+   /css/variables.css
+   /css/base.css
+   /css/components.css
+   /css/sections.css
+   /css/animations.css
+
+3. Разместить данные отзывов рядом со статикой, чтобы `js/reviews.js` мог загрузить файл через fetch:
+   /data/reviews.json
+
+   Подключить JS перед закрывающим </body>:
+   /data/products.js
+   /js/reveal.js
+   /js/carousel.js
+   /js/reviews.js
+   /js/ecosystem.js
+   /js/main.js
+
+4. Пути к изображениям:
+   В index.html сейчас используются относительные пути вида:
+   assets/images/products/gen8.png
+
+   При переносе в Bitrix заменить на фактический путь, например:
+   /local/templates/akvalife/assets/landing/assets/images/products/gen8.png
+
+5. Шапка сайта:
+   В проекте есть демо-шапка .site-header.
+   Если используется существующая шапка Bitrix, блок <header class="site-header"> можно удалить.
+
+6. Область контента:
+   В Bitrix можно перенести только содержимое <main>...</main>, если шапка и подвал уже есть.
+
+7. Разделение на включаемые области:
+   Для удобства можно разделить блоки:
+   /include/home/hero.php
+   /include/home/ecosystem.php
+   /include/home/catalog.php
+   /include/home/technology.php
+   /include/home/advantages.php
+   /include/home/reviews.php
+   /include/home/cta.php
+   /include/home/footer-extra.php
+
+8. Важно:
+   Не вставлять весь CSS внутрь визуального редактора Bitrix. Это быстро превращается в мусор.
+   Нормальный путь — подключать файлы стилей и скриптов через шаблон или Asset::getInstance().
+
+9. Пример подключения через Bitrix PHP:
+
+   use Bitrix\Main\Page\Asset;
+
+   Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/assets/landing/css/variables.css');
+   Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/assets/landing/css/base.css');
+   Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/assets/landing/css/components.css');
+   Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/assets/landing/css/sections.css');
+   Asset::getInstance()->addCss(SITE_TEMPLATE_PATH . '/assets/landing/css/animations.css');
+
+   Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/assets/landing/data/products.js');
+   Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/assets/landing/js/reveal.js');
+   Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/assets/landing/js/carousel.js');
+   Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/assets/landing/js/reviews.js');
+   Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/assets/landing/js/ecosystem.js');
+   Asset::getInstance()->addJs(SITE_TEMPLATE_PATH . '/assets/landing/js/main.js');
+
+Рекомендуемый перенос в Bitrix
+==============================
+
+1. CSS-файлы подключать в порядке:
+   /assets/css/variables.css
+   /assets/css/base.css
+   /assets/css/components.css
+   /assets/css/sections.css
+   /assets/css/animations.css
+
+2. JS-файлы подключать перед </body> в порядке:
+   /assets/landing/data/products.js
+   /assets/js/reveal.js
+   /assets/js/carousel.js
+   /assets/js/reviews.js
+   /assets/js/ecosystem.js
+   /assets/js/main.js
+
+3. Изображения перенести целиком из assets/images в публичную папку шаблона, например:
+   /local/templates/akvalife/assets/landing/assets/images/
+
+   После переноса проверить пути в index.html и data/products.js.
+
+4. data/reviews.json положить в доступную по HTTP директорию, например:
+   /local/templates/akvalife/assets/landing/data/reviews.json
+
+   Страница должна открываться через сервер, а не через file://, потому что js/reviews.js загружает отзывы через fetch. При file:// браузер может заблокировать чтение JSON.
+
+5. Товары менять в data/products.js:
+   - window.AKVA_CATEGORIES отвечает за вкладки каталога;
+   - window.AKVA_PRODUCTS отвечает за карточки;
+   - сохранять поля id, category, title, desc, img;
+   - при замене на инфоблок Bitrix отдавать те же безопасные текстовые данные.
+
+6. Отзывы менять в data/reviews.json:
+   - поддерживаемые категории: marketplaces, yandex, clients, partners;
+   - approved: true публикует отзыв;
+   - approved: false скрывает отзыв без удаления;
+   - url можно заменить на реальные ссылки источников.
+
+7. Рекомендуемые include-файлы:
+   /include/home/hero.php
+   /include/home/ecosystem.php
+   /include/home/catalog.php
+   /include/home/technology.php
+   /include/home/advantages.php
+   /include/home/reviews.php
+   /include/home/cta.php
+   /include/home/footer-extra.php
+
+8. Порядок include-файлов на странице:
+   Hero, Экосистема AkvaLife, Каталог товаров, Как ионизаторы AkvaLife меняют воду, Почему AkvaLife, Отзывы покупателей и партнёров, Финальный CTA, Footer.
+
+9. Namespace .akvalife-home сохранить вокруг лендинга. Это снижает риск конфликтов с шаблоном Bitrix и стилями интернет-магазина.

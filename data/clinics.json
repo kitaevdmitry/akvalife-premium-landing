@@ -1,0 +1,50 @@
+[
+  {
+    "id": "clinic-kpk",
+    "name": "Клиника профессора Калинченко",
+    "logo": "assets/images/clinics/KPK.webp",
+    "city": "г. Москва",
+    "url": "https://proandro.ru/",
+    "approved": true
+  },
+  {
+    "id": "clinic-medline",
+    "name": "МедЛайн",
+    "logo": "assets/images/clinics/medline.webp",
+    "city": "г. Москва",
+    "url": "https://medlineclinic.ru/",
+    "approved": true
+  },
+  {
+    "id": "clinic-rozhdenstvenskaya",
+    "name": "Клиника Рождественская",
+    "logo": "assets/images/clinics/Rozhdenstvenskaya.webp",
+    "city": "г. Краснодар",
+    "url": "https://r-klinika.ru/",
+    "approved": true
+  },
+  {
+    "id": "clinic-shageeva",
+    "name": "Клиника доктора Шагеева",
+    "logo": "assets/images/clinics/Shageev.webp",
+    "city": "г. Ульяновск",
+    "url": "https://shageev.ru/",
+    "approved": true
+  },
+  {
+    "id": "clinic-tri-serdca",
+    "name": "Лечебно-диагностический центр Три Сердца",
+    "logo": "assets/images/clinics/3serdca.webp",
+    "city": "г. Красноярск",
+    "url": "https://3serdca.ru/",
+    "approved": true
+  },
+  {
+    "id": "clinic-detox-kafa",
+    "name": "Детокс центр Кафа",
+    "logo": "assets/images/clinics/Dkafa.webp",
+    "city": "г. Феодосия (Крым)",
+    "url": "https://detoxkafa.com/",
+    "approved": true
+  }
+]

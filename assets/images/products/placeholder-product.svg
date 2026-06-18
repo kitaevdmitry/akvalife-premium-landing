@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1200" viewBox="0 0 900 1200" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="80" y1="40" x2="820" y2="1160" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F7F4EE"/>
+      <stop offset="0.55" stop-color="#E8E1D4"/>
+      <stop offset="1" stop-color="#D5C3A3"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="1200" rx="64" fill="url(#bg)"/>
+  <rect x="98" y="108" width="704" height="984" rx="42" fill="rgba(255,255,255,0.56)" stroke="#B89D6A" stroke-width="3"/>
+  <circle cx="450" cy="430" r="128" fill="#E9DCC5" stroke="#A28450" stroke-width="4"/>
+  <path d="M450 344c30 0 54 24 54 54v64c0 30-24 54-54 54s-54-24-54-54v-64c0-30 24-54 54-54Z" fill="#9E8151"/>
+  <rect x="292" y="694" width="316" height="18" rx="9" fill="#9C7E4C" opacity="0.85"/>
+  <rect x="236" y="740" width="428" height="14" rx="7" fill="#A98A56" opacity="0.7"/>
+  <text x="450" y="850" text-anchor="middle" fill="#5B4A2E" font-family="Inter, Arial, sans-serif" font-size="48" font-weight="700">AkvaLife</text>
+  <text x="450" y="900" text-anchor="middle" fill="#6E5A39" font-family="Inter, Arial, sans-serif" font-size="28">Premium Collection</text>
+</svg>

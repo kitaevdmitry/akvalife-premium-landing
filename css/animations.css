@@ -1,0 +1,46 @@
+@keyframes premiumGlow{
+  0%,100%{transform:translate3d(0,0,0) scale(1);opacity:.65}
+  50%{transform:translate3d(-18px,12px,0) scale(1.04);opacity:.9}
+}
+
+@keyframes modeFlow{
+  0%{left:-40%}
+  100%{left:100%}
+}
+
+@keyframes studioRingSpin{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(360deg)}
+}
+
+@keyframes metallicShimmer{
+  0%{transform:translateX(-140%) skewX(-20deg);opacity:0}
+  20%{opacity:.3}
+  55%{opacity:.7}
+  100%{transform:translateX(180%) skewX(-20deg);opacity:0}
+}
+
+@keyframes ionFloat{
+  0%{transform:translate3d(0,0,0) scale(.8);opacity:0}
+  15%{opacity:.7}
+  100%{transform:translate3d(0,-180px,0) scale(1.25);opacity:0}
+}
+
+.hero-glow{animation:premiumGlow 12s ease-in-out infinite}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s ease}
+.reveal.is-visible{opacity:1;transform:translateY(0)}
+
+.studio-ring{animation:studioRingSpin 24s linear infinite}
+.metallic-shimmer{animation:metallicShimmer 4.8s ease-in-out infinite}
+.ion-particles span{animation:ionFloat 6s ease-in infinite}
+.ion-particles span:nth-child(2){animation-delay:.8s}
+.ion-particles span:nth-child(3){animation-delay:1.6s}
+.ion-particles span:nth-child(4){animation-delay:2.4s}
+.ion-particles span:nth-child(5){animation-delay:3.2s}
+.ion-particles span:nth-child(6){animation-delay:4s}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .carousel-track{transition:none!important}
+}
